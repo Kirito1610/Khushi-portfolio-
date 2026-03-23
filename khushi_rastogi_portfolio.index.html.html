@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Khushi Rastogi — B2B Content Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #08111F;
+    --navy2: #0D1A2D;
+    --cream: #F2EDE4;
+    --cream2: #E8E0D4;
+    --teal: #00C4A1;
+    --teal2: #00A688;
+    --gold: #C9A96E;
+    --muted: #8A9BB0;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,17,31,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--cream); text-decoration: none;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  #hero {
+    min-height: 92vh;
+    display: flex; align-items: center;
+    padding: 80px 48px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,196,161,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,196,161,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(100px); pointer-events: none;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(0,196,161,0.08); top: -80px; right: -80px; }
+  .orb2 { width: 350px; height: 350px; background: rgba(201,169,110,0.06); bottom: 0; left: -40px; }
+
+  .hero-content { position: relative; z-index: 2; max-width: 820px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 24px;
+    padding: 7px 16px;
+    border: 1px solid rgba(0,196,161,0.25); border-radius: 100px;
+    background: rgba(0,196,161,0.06);
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.5)} }
+
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 7vw, 82px);
+    font-weight: 300; line-height: 1.0;
+    letter-spacing: -0.02em; margin-bottom: 24px;
+    animation: fadeUp 1s 0.1s both;
+  }
+  .hero-h1 em { font-style: italic; color: var(--gold); }
+  .hero-h1 .line2 { display: block; font-weight: 600; }
+  .hero-h1 .teal { color: var(--teal); }
+  .hero-sub {
+    font-size: 16px; font-weight: 300; color: var(--muted);
+    line-height: 1.75; max-width: 500px; margin-bottom: 40px;
+    animation: fadeUp 1s 0.25s both;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 1s 0.4s both; }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 56px;
+    padding-top: 40px; border-top: 1px solid var(--border);
+    animation: fadeUp 1s 0.6s both;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 600; color: var(--cream); line-height: 1;
+  }
+  .stat-num span { color: var(--teal); }
+  .stat-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+  /* BUTTONS */
+  .btn-primary {
+    padding: 13px 28px; background: var(--teal); color: var(--navy);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: none; border-radius: 4px; text-decoration: none;
+    transition: background 0.3s, transform 0.2s; display: inline-block; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--teal2); transform: translateY(-2px); }
+  .btn-ghost {
+    padding: 13px 28px; background: transparent; color: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--border); border-radius: 4px; text-decoration: none;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s; display: inline-block; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+  /* SECTIONS */
+  section { padding: 88px 48px; position: relative; z-index: 2; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--teal); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4.5vw, 52px);
+    font-weight: 300; line-height: 1.1; margin-bottom: 52px;
+  }
+  .section-title strong { font-weight: 600; }
+
+  /* ABOUT */
+  #about { background: var(--navy2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 72px; align-items: start; }
+  .about-img-frame {
+    aspect-ratio: 3/4; border: 1px solid var(--border); border-radius: 2px;
+    background: var(--card); display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,196,161,0.07), rgba(201,169,110,0.04));
+  }
+  .about-img-placeholder {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 300; font-style: italic;
+    color: var(--muted); text-align: center; padding: 20px; position: relative; z-index: 1;
+  }
+  .about-frame-accent {
+    position: absolute; bottom: -14px; right: -14px;
+    width: 78%; height: 78%;
+    border: 1px solid rgba(0,196,161,0.18); border-radius: 2px; z-index: -1;
+  }
+  .about-visual { position: relative; }
+  .about-text p { font-size: 16px; font-weight: 300; color: var(--cream2); line-height: 1.85; margin-bottom: 20px; }
+  .about-text p strong { font-weight: 500; color: var(--cream); }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 32px; }
+  .skill-tag {
+    padding: 6px 14px; border: 1px solid var(--border); border-radius: 100px;
+    font-size: 11px; color: var(--muted); letter-spacing: 0.05em;
+    transition: border-color 0.3s, color 0.3s, background 0.3s; cursor: default;
+  }
+  .skill-tag:hover { border-color: var(--teal); color: var(--teal); background: rgba(0,196,161,0.06); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--navy); }
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 10px; bottom: 10px;
+    width: 1px; background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 48px;
+    padding: 32px 36px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 2px;
+    transition: border-color 0.4s, background 0.4s;
+  }
+  .timeline-item:hover { border-color: rgba(0,196,161,0.28); background: rgba(0,196,161,0.025); }
+  .timeline-dot {
+    position: absolute; left: -44px; top: 36px;
+    width: 14px; height: 14px;
+    border: 2px solid var(--teal); border-radius: 50%;
+    background: var(--navy); box-shadow: 0 0 14px rgba(0,196,161,0.4);
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+  .exp-role { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--cream); }
+  .exp-company { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; }
+  .exp-date { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; padding: 5px 12px; border: 1px solid var(--border); border-radius: 100px; white-space: nowrap; }
+  .exp-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .metric-chip {
+    padding: 5px 12px; background: rgba(0,196,161,0.07); border: 1px solid rgba(0,196,161,0.2);
+    border-radius: 4px; font-size: 11px; font-weight: 500; color: var(--teal); letter-spacing: 0.04em;
+  }
+  .exp-list { list-style: none; }
+  .exp-list li {
+    font-size: 14px; font-weight: 300; color: var(--cream2); line-height: 1.7;
+    padding: 7px 0 7px 18px; border-bottom: 1px solid rgba(255,255,255,0.04); position: relative;
+  }
+  .exp-list li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 11px; top: 9px; }
+
+  /* ARTICLES */
+  #work { background: var(--navy2); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 40px; }
+  .filter-btn {
+    padding: 7px 18px; background: transparent; border: 1px solid var(--border); border-radius: 100px;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: all 0.3s;
+  }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--teal); color: var(--teal); background: rgba(0,196,161,0.06); }
+  .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .article-card {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--border); border-radius: 2px; padding: 26px 24px;
+    background: var(--card); text-decoration: none; position: relative; overflow: hidden;
+    transition: transform 0.4s cubic-bezier(.25,.46,.45,.94), border-color 0.4s, background 0.4s;
+  }
+  .article-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+  }
+  .article-card:hover { transform: translateY(-5px); border-color: rgba(0,196,161,0.25); background: rgba(0,196,161,0.025); }
+  .article-card:hover::after { transform: scaleX(1); }
+  .article-card--featured {
+    border-color: rgba(201,169,110,0.22); background: rgba(201,169,110,0.025);
+    grid-column: span 3; flex-direction: row; align-items: center; gap: 36px;
+  }
+  .article-card--featured .ac-title { font-size: 20px; }
+  .article-card--featured::after { background: linear-gradient(90deg, var(--gold), var(--teal)); }
+  .ac-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .ac-tag-row { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; margin-right: 10px; }
+  .ac-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 4px 9px; border: 1px solid var(--border); border-radius: 100px; }
+  .ac-tag--geo { color: var(--teal); border-color: rgba(0,196,161,0.25); background: rgba(0,196,161,0.05); }
+  .ac-tag--featured { color: var(--gold); border-color: rgba(201,169,110,0.3); background: rgba(201,169,110,0.06); }
+  .ac-num { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: rgba(0,196,161,0.14); line-height: 1; min-width: 38px; text-align: right; }
+  .ac-body { flex: 1; margin-bottom: 20px; }
+  .ac-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--cream); line-height: 1.35; margin-bottom: 10px; }
+  .ac-desc { font-size: 12px; font-weight: 300; color: var(--muted); line-height: 1.7; }
+  .ac-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+  .ac-result { font-size: 11px; font-weight: 400; color: var(--teal); }
+  .ac-arrow { font-size: 11px; color: var(--muted); transition: color 0.3s; }
+  .article-card:hover .ac-arrow { color: var(--teal); }
+  .article-card.hidden { display: none; }
+
+  /* CREDENTIALS */
+  #credentials { background: var(--navy); }
+  .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .cred-col-title {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .cred-col-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .edu-item { padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--cream); margin-bottom: 5px; }
+  .edu-inst { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .edu-meta { display: flex; gap: 10px; }
+  .edu-badge { padding: 3px 10px; background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.2); border-radius: 100px; font-size: 10px; color: var(--gold); letter-spacing: 0.06em; }
+  .cert-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .cert-icon { width: 38px; height: 38px; min-width: 38px; border: 1px solid var(--border); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 15px; background: var(--card); }
+  .cert-name { font-size: 14px; font-weight: 400; color: var(--cream); margin-bottom: 3px; }
+  .cert-issuer { font-size: 11px; color: var(--muted); }
+
+  /* LEADERSHIP */
+  #leadership { background: var(--navy2); }
+  .lead-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .lead-card { padding: 32px 26px; border: 1px solid var(--border); background: var(--card); border-radius: 2px; transition: border-color 0.3s; }
+  .lead-card:hover { border-color: rgba(201,169,110,0.28); }
+  .lead-icon { font-size: 26px; margin-bottom: 18px; display: block; }
+  .lead-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--cream); margin-bottom: 6px; }
+  .lead-role { font-size: 11px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+  .lead-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.7; }
+
+  /* CONTACT */
+  #contact { background: var(--navy); text-align: center; padding: 100px 48px; }
+  .contact-inner { max-width: 560px; margin: 0 auto; }
+  .contact-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5.5vw, 64px); font-weight: 300; line-height: 1.1; margin-bottom: 20px; }
+  .contact-title em { font-style: italic; color: var(--teal); }
+  .contact-sub { font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.7; margin-bottom: 44px; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
+  .contact-link { display: flex; align-items: center; gap: 9px; padding: 12px 24px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--cream); text-decoration: none; transition: border-color 0.3s, color 0.3s, background 0.3s; }
+  .contact-link:hover { border-color: var(--teal); color: var(--teal); background: rgba(0,196,161,0.04); }
+
+  /* FOOTER */
+  footer { padding: 28px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--navy2); font-size: 11px; color: var(--muted); letter-spacing: 0.07em; position: relative; z-index: 2; flex-wrap: wrap; gap: 8px; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.8s cubic-bezier(.25,.46,.45,.94), transform 0.8s cubic-bezier(.25,.46,.45,.94); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-d1 { transition-delay: 0.1s; }
+  .reveal-d2 { transition-delay: 0.2s; }
+  .reveal-d3 { transition-delay: 0.3s; }
+
+  @media(max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 20px; }
+    #hero { padding: 72px 20px 48px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .article-card--featured { flex-direction: column; grid-column: span 1; }
+    .cred-grid { grid-template-columns: 1fr; gap: 36px; }
+    .lead-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Khushi<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Articles</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for new opportunities</div>
+    <h1 class="hero-h1">
+      Words that <em>Work.</em>
+      <span class="line2">Content that <span class="teal">Converts.</span></span>
+    </h1>
+    <p class="hero-sub">B2B Content Strategist & SEO Writer with 200+ published articles, proven MQL growth, and a track record of turning market research into revenue-driving content.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View My Articles</a>
+      <a href="#contact" class="btn-ghost">Let's Connect</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="s1">200<span>+</span></div>
+        <div class="stat-label">Articles Published</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="s2">30<span>%</span></div>
+        <div class="stat-label">Traffic Growth</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="s3">15<span>%</span></div>
+        <div class="stat-label">MQL Increase</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="s4">4.5<span>/5</span></div>
+        <div class="stat-label">Client Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-frame">
+        <p class="about-img-placeholder">📸 Add your photo here</p>
+      </div>
+      <div class="about-frame-accent"></div>
+    </div>
+    <div class="about-text">
+      <div class="section-label reveal">About Me</div>
+      <h2 class="section-title reveal reveal-d1">The Strategy<br><strong>Behind the Story</strong></h2>
+      <p class="reveal reveal-d2">I'm <strong>Khushi Rastogi</strong> — a B2B content strategist and SEO writer who turns complex market research into high-ranking, lead-generating content. Currently at <strong>Ken Research</strong>, I've published 200+ long-form SEO articles and driven measurable business outcomes across diverse industries.</p>
+      <p class="reveal reveal-d2">My edge is combining <strong>data-driven SEO thinking</strong> with conversion-focused copywriting — whether that's a featured article on U.S.–China trade achieving Top 10 organic rankings, or newsletter CTAs that delivered a <strong>15% increase in MQLs</strong>.</p>
+      <div class="skills-grid reveal reveal-d3">
+        <span class="skill-tag">SEO Writing</span>
+        <span class="skill-tag">B2B Copywriting</span>
+        <span class="skill-tag">Google Analytics GA4</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Market Research</span>
+        <span class="skill-tag">Newsletter CTAs</span>
+        <span class="skill-tag">Editorial Workflow</span>
+        <span class="skill-tag">Content Strategy</span>
+        <span class="skill-tag">Basecamp</span>
+        <span class="skill-tag">Demand Generation</span>
+        <span class="skill-tag">Leadership</span>
+        <span class="skill-tag">MS Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Career</div>
+  <h2 class="section-title reveal reveal-d1">Work<br><strong>Experience</strong></h2>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Content Writer</div>
+          <div class="exp-company">Ken Research</div>
+        </div>
+        <div class="exp-date">Jan 2025 – Mar 2026</div>
+      </div>
+      <div class="exp-metrics">
+        <span class="metric-chip">+30% Organic Traffic</span>
+        <span class="metric-chip">+15% MQL Growth</span>
+        <span class="metric-chip">−30% Publishing Cycle</span>
+        <span class="metric-chip">200+ Articles</span>
+        <span class="metric-chip">Top 10 Ranking</span>
+      </div>
+      <ul class="exp-list">
+        <li>Published 200+ long-form SEO articles, 20+ blogs, and 6 branded newsletters for B2B market research audiences across diverse industries.</li>
+        <li>Authored featured article on U.S.–China trade relations, achieving Top 10 organic ranking and boosting website organic traffic by 30%.</li>
+        <li>Developed newsletter CTAs using conversion-oriented B2B copywriting, resulting in a 15% increase in Marketing Qualified Leads (MQLs).</li>
+        <li>Monitored content performance using Google Analytics (GA4); executed A/B testing on headlines and hooks to optimize Click-Through Rate (CTR).</li>
+        <li>Managed a 3-phase editorial workflow using Basecamp, reducing the content publishing cycle by 30% and improving team delivery timelines.</li>
+        <li>Produced executive reports, comprehensive market research reports, case studies, and final client deliverables ensuring accuracy and on-brand voice.</li>
+        <li>Mentored and trained 3 junior writers on content collateral standards, brand guidelines, and editorial best practices.</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal reveal-d1">
+      <div class="timeline-dot"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Business Development Intern</div>
+          <div class="exp-company">METVY</div>
+        </div>
+        <div class="exp-date">Jan 2024 – Apr 2024</div>
+      </div>
+      <div class="exp-metrics">
+        <span class="metric-chip">+20% Client Engagement</span>
+        <span class="metric-chip">+15% Customer Acquisition</span>
+        <span class="metric-chip">100+ Leads Generated</span>
+        <span class="metric-chip">Rated 4.5/5</span>
+      </div>
+      <ul class="exp-list">
+        <li>Led targeted communication campaigns that improved client engagement by 20% and supported quarterly sales goals.</li>
+        <li>Grew professional network by 30%, leading to new partnerships and valuable industry feedback.</li>
+        <li>Used structured thinking to solve complex issues, increasing process efficiency by 25%.</li>
+        <li>Ran social media campaigns that generated 100+ leads and boosted customer acquisition by 15% in three months.</li>
+        <li>Received a 4.5/5 rating along with a Letter of Recommendation for overall performance.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section id="work">
+  <div class="section-label reveal">Published Work</div>
+  <h2 class="section-title reveal reveal-d1">Article<br><strong>Samples</strong></h2>
+  <div class="filter-bar reveal reveal-d1">
+    <button class="filter-btn active" onclick="filterCards('all',this)">All (7)</button>
+    <button class="filter-btn" onclick="filterCards('market-research',this)">Market Research</button>
+    <button class="filter-btn" onclick="filterCards('fintech',this)">Fintech</button>
+    <button class="filter-btn" onclick="filterCards('manufacturing',this)">Manufacturing</button>
+    <button class="filter-btn" onclick="filterCards('brand',this)">Brand Strategy</button>
+  </div>
+  <div class="articles-grid" id="articlesGrid">
+
+    <a class="article-card reveal" href="https://www.kenresearch.com/articles/india-spice-export-analysis-and-market-outlook" target="_blank" data-cat="market-research">
+      <div class="ac-top">
+        <div class="ac-tag-row">
+          <span class="ac-tag">Market Research</span>
+          <span class="ac-tag">Agriculture</span>
+          <span class="ac-tag ac-tag--geo">India · Vietnam · China</span>
+        </div>
+        <div class="ac-num">01</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-title">Can India Defend Its 45% Global Spice Market Share Amid Rising Competition from Vietnam, China & Indonesia?</div>
+        <div class="ac-desc">A data-driven export analysis examining India's dominance in the global spice trade and the competitive threat posed by emerging Asian exporters.</div>
+      </div>
+      <div class="ac-footer">
+        <span class="ac-result">🏆 Top 10 Organic Ranking · +30% Traffic</span>
+        <span class="ac-arrow">Read →</span>
+      </div>
+    </a>
+
+    <a class="article-card reveal reveal-d1" href="https://www.kenresearch.com/articles/india-mould-market-manufacturing-vs-imports-competitive-gap" target="_blank" data-cat="manufacturing">
+      <div class="ac-top">
+        <div class="ac-tag-row">
+          <span class="ac-tag">Manufacturing</span>
+          <span class="ac-tag">Industry Analysis</span>
+          <span class="ac-tag ac-tag--geo">India</span>
+        </div>
+        <div class="ac-num">02</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-title">India's USD 27.8 Billion Mould Market: One-Third Still Imported, But Not for Long</div>
+        <div class="ac-desc">Industry-focused deep dive into India's mould manufacturing ecosystem, quantifying the import gap and mapping the domestic production opportunity through 2030.</div>
+      </div>
+      <div class="ac-footer">
+        <span class="ac-result">📊 Industry Report</span>
+        <span class="ac-arrow">Read →</span>
+      </div>
+    </a>
+
+    <a class="article-card reveal reveal-d2" href="https://www.kenresearch.com/articles/why-india-imports-one-third-moulds" target="_blank" data-cat="manufacturing">
+      <div class="ac-top">
+        <div class="ac-tag-row">
+          <span class="ac-tag">Manufacturing</span>
+          <span class="ac-tag">Competitive Landscape</span>
+          <span class="ac-tag ac-tag--geo">India</span>
+        </div>
+        <div class="ac-num">03</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-title">India's USD 27.8B Mould Market — Precision or Dependence by 2030?</div>
+        <div class="ac-desc">Player-focused analysis of key manufacturers, import dependency drivers, and the strategic choices shaping India's mould industry competitive gap toward 2030.</div>
+      </div>
+      <div class="ac-footer">
+        <span class="ac-result">🔍 Competitive Analysis</span>
+        <span class="ac-arrow">Read →</span>
+      </div>
+    </a>
+
+    <a class="article-card reveal" href="https://www.kenresearch.com/articles/is-bnpl-creating-new-credit-users" target="_blank" data-cat="fintech">
+      <div class="ac-top">
+        <div class="ac-tag-row">
+          <span class="ac-tag">Fintech</span>
+          <span class="ac-tag">BNPL</span>
+          <span class="ac-tag ac-tag--geo">India</span>
+        </div>
+        <div class="ac-num">04</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-title">Is BNPL in India Creating 100M New Credit Users or Cannibalizing UPI and Credit Cards?</div>
+        <div class="ac-desc">A market thesis article dissecting whether India's BNPL boom is expanding financial inclusion or displacing existing credit instruments — backed by sector data.</div>
+      </div>
+      <div class="ac-footer">
+        <span class="ac-result">💳 Fintech Market Research</span>
+        <span class="ac-arrow">Read →</span>
+      </div>
+    </a>
+
+    <a class="article-card reveal reveal-d1" href="https://www.kenresearch.com/articles/india-textile-apparel-market-mmf-growth" target="_blank" data-cat="market-research">
+      <div class="ac-top">
+        <div class="ac-tag-row">
+          <span class="ac-tag">Textile & Apparel</span>
+          <span class="ac-tag">Material Trends</span>
+          <span class="ac-tag ac-tag--geo">India</span>
+        </div>
+        <div class="ac-num">05</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-title">From Cotton Legacy to MMF Future: Can India's Textile Industry Deliver Its USD 350B Dream?</div>
+        <div class="ac-desc">Strategic analysis of India's textile transition from cotton dependency to man-made fibre dominance, and what it means for the USD 350B export target.</div>
+      </div>
+      <div class="ac-footer">
+        <span class="ac-result">🧵 Sector Strategy Report</span>
+        <span class="ac-arrow">Read →</span>
+      </div>
+    </a>
+
+    <a class="article-card reveal reveal-d2" href="https://www.kenresearch.com/articles/saudi-perfume-market-growth-forecast" target="_blank" data-cat="market-research">
+      <div class="ac-top">
+        <div class="ac-tag-row">
+          <span class="ac-tag">Consumer Goods</span>
+          <span class="ac-tag">Luxury & Fragrance</span>
+          <span class="ac-tag ac-tag--geo">Saudi Arabia</span>
+        </div>
+        <div class="ac-num">06</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-title">Saudi Perfume Market: USD 2.50Bn Sales in 2024 and Four Cities Will Shape 2025</div>
+        <div class="ac-desc">Market sizing and city-level forecasting for Saudi Arabia's luxury fragrance sector, identifying key urban growth corridors driving the next phase of expansion.</div>
+      </div>
+      <div class="ac-footer">
+        <span class="ac-result">🌍 GCC Market Forecast</span>
+        <span class="ac-arrow">Read →</span>
+      </div>
+    </a>
+
+    <a class="article-card reveal article-card--featured" href="https://ken-research-1.ghost.io/ghost/#/editor/post/6814bbdf6e65040001d5fb16" target="_blank" data-cat="brand">
+      <div class="ac-top">
+        <div class="ac-tag-row">
+          <span class="ac-tag">Brand Strategy</span>
+          <span class="ac-tag">D2C · Skincare</span>
+          <span class="ac-tag ac-tag--featured">✦ Featured</span>
+        </div>
+        <div class="ac-num">07</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-title">How Did Minimalist Disrupt the Skincare Industry to Build a ₹2,955 Crore Clean Beauty Brand?</div>
+        <div class="ac-desc">A brand teardown of Minimalist's meteoric rise — from ingredient-first positioning and clinical transparency to becoming India's fastest-growing D2C skincare brand worth ₹2,955 Crore.</div>
+      </div>
+      <div class="ac-footer">
+        <span class="ac-result">✨ Brand Case Study</span>
+        <span class="ac-arrow">Read Full Article →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="section-label reveal">Education & Certifications</div>
+  <h2 class="section-title reveal reveal-d1">Credentials<br><strong>That Count</strong></h2>
+  <div class="cred-grid">
+    <div class="reveal">
+      <div class="cred-col-title">Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">Bachelor of Business Administration</div>
+        <div class="edu-inst">United Institute of Management</div>
+        <div class="edu-meta"><span class="edu-badge">2025</span><span class="edu-badge">7 CGPA</span></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Intermediate (12th Grade)</div>
+        <div class="edu-inst">Vishnu Bhagwan Public School</div>
+        <div class="edu-meta"><span class="edu-badge">2021</span><span class="edu-badge">77%</span></div>
+      </div>
+    </div>
+    <div class="reveal reveal-d1">
+      <div class="cred-col-title">Certifications</div>
+      <div class="cert-item">
+        <div class="cert-icon">📈</div>
+        <div><div class="cert-name">SEO & Content Marketing</div><div class="cert-issuer">HubSpot · 2024</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">📊</div>
+        <div><div class="cert-name">MS Excel Formulas</div><div class="cert-issuer">Skill91 · November 2024</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">💼</div>
+        <div><div class="cert-name">Business Communication & Data Presentation</div><div class="cert-issuer">HP · July 2023</div></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">🗂️</div>
+        <div><div class="cert-name">Project Management Internship</div><div class="cert-issuer">Accenture via Forage · June 2024</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-label reveal">Beyond the Brief</div>
+  <h2 class="section-title reveal reveal-d1">Leadership &<br><strong>Initiatives</strong></h2>
+  <div class="lead-grid">
+    <div class="lead-card reveal">
+      <span class="lead-icon">🚀</span>
+      <div class="lead-title">College Fest F&B Venture</div>
+      <div class="lead-role">Co-Founder</div>
+      <div class="lead-desc">Launched a Food & Beverage startup at college fest, earning 40% profit and placing 2nd out of 20 competing teams.</div>
+    </div>
+    <div class="lead-card reveal reveal-d1">
+      <span class="lead-icon">🎯</span>
+      <div class="lead-title">Personality Development Club</div>
+      <div class="lead-role">Captain</div>
+      <div class="lead-desc">Managed 400+ students, led team operations, and executed multiple high-impact events focused on professional development.</div>
+    </div>
+    <div class="lead-card reveal reveal-d2">
+      <span class="lead-icon">🤝</span>
+      <div class="lead-title">NSS Outreach Programs</div>
+      <div class="lead-role">Organizer</div>
+      <div class="lead-desc">Conducted 10+ community outreach programs reaching 200+ participants, supported by original content and social media assets.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal" style="justify-content:center">Get In Touch</div>
+    <h2 class="contact-title reveal reveal-d1">Let's Build Something<br><em>Worth Reading.</em></h2>
+    <p class="contact-sub reveal reveal-d2">Open to full-time content roles, freelance projects, and B2B content strategy collaborations. Let's create content that ranks and converts.</p>
+    <div class="contact-links reveal reveal-d2">
+      <a class="contact-link" href="mailto:khushi24rastogi@gmail.com">
+        <span>✉</span> khushi24rastogi@gmail.com
+      </a>
+      <a class="contact-link" href="tel:+919580895059">
+        <span>📞</span> +91 9580895059
+      </a>
+      <a class="contact-link" href="https://linkedin.com" target="_blank">
+        <span>in</span> LinkedIn Profile
+      </a>
+    </div>
+    <a href="mailto:khushi24rastogi@gmail.com" class="btn-primary reveal reveal-d3">Send Me a Message →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Khushi Rastogi. All rights reserved.</span>
+  <span>B2B Content Strategist · SEO Writer · Gurugram, India</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Article filter
+  function filterCards(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.article-card').forEach(card => {
+      if(cat === 'all' || card.dataset.cat === cat) card.classList.remove('hidden');
+      else card.classList.add('hidden');
+    });
+  }
+
+  // Animated counters
+  function animCount(el, target, suffix, dec=0, delay=0) {
+    setTimeout(() => {
+      let s = 0, step = target / 60;
+      const t = setInterval(() => {
+        s = Math.min(s + step, target);
+        el.innerHTML = (dec ? s.toFixed(dec) : Math.floor(s)) + '<span>' + suffix + '</span>';
+        if(s >= target) clearInterval(t);
+      }, 22);
+    }, delay);
+  }
+  animCount(document.getElementById('s1'), 200, '+', 0, 800);
+  animCount(document.getElementById('s2'), 30, '%', 0, 1000);
+  animCount(document.getElementById('s3'), 15, '%', 0, 1200);
+  animCount(document.getElementById('s4'), 4.5, '/5', 1, 1400);
+</script>
+</body>
+</html>
